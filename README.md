@@ -7,6 +7,37 @@ The supplied logo is served with a transparent background from `public/orbitsent
 
 > All product pages use authenticated backend data. Drafts, workspace preferences, and review decisions persist in MongoDB. Analytics and text-rule signals use readable, deduplicated messages from the rolling 24-hour window. AI generation uses OpenRouter only after an explicit Generate action; generated replies remain editable drafts.
 
+## Screenshots
+
+These screenshots show OrbitSentry in a test workspace.
+
+**Overview** brings connected accounts, Discord server coverage, and recent scan activity into one dashboard.
+
+![OrbitSentry overview with connected accounts, server totals, and recent scans](docs/screenshots/overview.jpg)
+
+<details>
+<summary>Auto Scan, Opportunities, and Analytics</summary>
+
+### Auto Scan
+
+Track scan progress across accounts and review previous runs.
+
+![Auto Scan dashboard with per-account scan progress](docs/screenshots/auto-scan.jpg)
+
+### Opportunities
+
+Find paid work and revenue-sharing projects in Discord posts, with the original wording that matched.
+
+![Opportunities feed with a sample contract, posted budget, and matching evidence](docs/screenshots/opportunities.jpg)
+
+### Analytics
+
+Review message activity and detected text patterns from the last 24 hours.
+
+![Analytics dashboard showing 24-hour activity and text-pattern charts](docs/screenshots/analytics.jpg)
+
+</details>
+
 ## Run
 
 ```bash
