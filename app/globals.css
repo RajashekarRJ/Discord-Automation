@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * OrbitSentry design tokens. Values are RGB channels so Tailwind can apply alpha.
+ * Light is the default; dark is a warm-charcoal counterpart. Legacy token names
+ * (field, cyan, violet, orange) are kept so existing class names keep working.
+ */
+:root,
+:root[data-theme="light"] {
+  --bg: 250 249 246;          /* app canvas */
+  --sidebar: 244 242 237;     /* navigation surface */
+  --card: 255 255 255;        /* focused content, popovers */
+  --surface: 246 244 239;     /* subtle grouping */
+  --field: 240 238 232;       /* chips, quiet fills */
+  --input: 255 255 255;       /* form controls */
+  --hover: 236 233 226;       /* hovered rows and controls */
+  --line: 231 227 219;        /* hairlines */
+  --track: 229 225 216;       /* progress tracks */
+  --fg: 41 40 36;
+  --muted: 112 108 101;
+  --subtle: 148 143 134;
+  --accent: 180 92 62;        /* restrained terracotta */
+  --accent-hover: 158 79 52;
+  --on-accent: 255 255 255;
+  --info: 92 110 128;
+  --plum: 128 100 132;
+  --ok: 71 122 89;
+  --warn: 166 109 46;
+  --danger: 182 75 69;
+  --orange: 184 98 52;
+  --shadow: 60 48 32;
+  --scrim: rgb(28 24 20 / 0.32);
+  --chart-1: 196 111 82;
+  --chart-2: 106 128 148;
+  --chart-3: 103 145 113;
+  --chart-4: 190 147 82;
+  --chart-5: 146 117 150;
+  --chart-6: 158 152 141;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: 38 38 36;
+  --sidebar: 31 30 29;
+  --card: 48 48 46;
+  --surface: 43 43 41;
+  --field: 55 54 51;
+  --input: 46 46 44;
+  --hover: 60 59 56;
+  --line: 66 64 60;
+  --track: 78 76 71;
+  --fg: 236 233 226;
+  --muted: 168 163 154;
+  --subtle: 133 129 121;
+  --accent: 217 128 96;
+  --accent-hover: 228 145 115;
+  --on-accent: 33 32 30;
+  --info: 146 166 186;
+  --plum: 182 160 190;
+  --ok: 124 176 140;
+  --warn: 214 166 98;
+  --danger: 226 124 114;
+  --orange: 224 140 92;
+  --shadow: 0 0 0;
+  --scrim: rgb(0 0 0 / 0.58);
+  --chart-1: 217 128 96;
+  --chart-2: 140 162 184;
+  --chart-3: 128 176 142;
+  --chart-4: 212 172 108;
+  --chart-5: 178 154 186;
+  --chart-6: 150 145 136;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg: 38 38 36;
+    --sidebar: 31 30 29;
+    --card: 48 48 46;
+    --surface: 43 43 41;
+    --field: 55 54 51;
+    --input: 46 46 44;
+    --hover: 60 59 56;
+    --line: 66 64 60;
+    --track: 78 76 71;
+    --fg: 236 233 226;
+    --muted: 168 163 154;
+    --subtle: 133 129 121;
+    --accent: 217 128 96;
+    --accent-hover: 228 145 115;
+    --on-accent: 33 32 30;
+    --info: 146 166 186;
+    --plum: 182 160 190;
+    --ok: 124 176 140;
+    --warn: 214 166 98;
+    --danger: 226 124 114;
+    --orange: 224 140 92;
+    --shadow: 0 0 0;
+  --scrim: rgb(0 0 0 / 0.58);
+    --chart-1: 217 128 96;
+    --chart-2: 140 162 184;
+    --chart-3: 128 176 142;
+    --chart-4: 212 172 108;
+    --chart-5: 178 154 186;
+    --chart-6: 150 145 136;
+    color-scheme: dark;
+  }
+}
+
+html, body { height: 100%; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgb(var(--accent) / 0.22); }
+
+/* One visible, consistent focus treatment for keyboard users. */
+:where(a, button, [role="tab"], [role="menuitem"], summary, input[type="checkbox"], input[type="range"]):focus-visible {
+  outline: 2px solid rgb(var(--accent) / 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: rgb(var(--accent)); }
+input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; }
+
+/* Density: compact tightens tables and rows without changing layout structure. */
+:root[data-density="compact"] .density-pad { padding: 10px; }
+:root[data-density="compact"] .tbl td { padding-top: 6px; padding-bottom: 6px; }
+:root[data-density="compact"] .tbl th { padding-top: 6px; padding-bottom: 6px; }
+:root[data-density="compact"] [data-row] { padding-top: 8px; padding-bottom: 8px; }
+
+.theme-switching * { transition: none !important; }
+:root[data-motion="reduced"] * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--subtle) / 0.6); }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  /* Content groups are open layouts. Controls and overlays declare their own surfaces. */
+  .card { @apply rounded-none border-0 bg-transparent shadow-none; }
+  /* A quiet bordered surface for content that benefits from containment. */
+  .panel { @apply rounded-xl border border-line bg-card; }
+  .field {
+    @apply h-9 w-full rounded-lg border border-line bg-input px-3 text-sm text-fg shadow-soft outline-none transition-[border-color,box-shadow];
+    @apply placeholder:text-subtle hover:border-subtle/50 focus:border-brand/60 focus:ring-[3px] focus:ring-brand/15;
+    @apply disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted;
+  }
+  textarea.field { @apply h-auto py-2 leading-6; }
+  select.field {
+    @apply cursor-pointer appearance-none pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23948F86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+  }
+  .tbl th { @apply whitespace-nowrap border-b border-line px-3 py-2.5 text-left text-xs font-medium text-muted; }
+  .tbl td { @apply px-3 py-3 align-middle text-sm; }
+  .tbl tbody tr { @apply border-t border-line/70 transition-colors first:border-t-0 hover:bg-surface/70; }
+  .eyebrow { @apply text-2xs font-medium uppercase tracking-[0.06em] text-subtle; }
+  .kbd { @apply inline-flex h-5 items-center rounded border border-line bg-card px-1.5 font-sans text-2xs font-medium text-subtle; }
+  .link { @apply text-brand underline-offset-4 transition-colors hover:text-brand-hover hover:underline; }
+}
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, rgb(var(--field)) 25%, rgb(var(--hover)) 50%, rgb(var(--field)) 75%); background-size: 800px 100%; animation: shimmer 1.6s infinite linear; }

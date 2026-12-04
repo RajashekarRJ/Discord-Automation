@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-*
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+dist
+*.exe
+/.claude/
+/Features/
