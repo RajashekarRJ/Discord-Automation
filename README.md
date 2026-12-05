@@ -34,7 +34,7 @@ Find paid work and revenue-sharing projects in Discord posts, with the original 
 
 Review message activity and detected text patterns from the last 24 hours.
 
-![Analytics dashboard showing 24-hour activity and text-pattern charts](docs/screenshots/analytics.jpg)
+![Analytics dashboard showing retained-message totals and an hourly activity chart](docs/screenshots/analytics.jpg)
 
 </details>
 
