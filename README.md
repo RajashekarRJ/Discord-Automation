@@ -11,7 +11,7 @@ The supplied logo is served with a transparent background from `public/orbitsent
 
 These screenshots show OrbitSentry in a test workspace.
 
-**Overview** brings connected accounts, Discord server coverage, and recent scan activity into one dashboard.
+**Overview** shows connected accounts, Discord server coverage, storage usage, and scan progress.
 
 ![OrbitSentry overview with connected accounts, server totals, and recent scans](docs/screenshots/overview.jpg)
 
